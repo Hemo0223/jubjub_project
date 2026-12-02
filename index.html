@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1F4EC">
 <title>줍줍일지 프로토타입</title>
 <style>
   :root{
@@ -105,6 +106,67 @@
   .dex-card .cnt{font-size:12px;color:var(--sub)}
   .rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.5}
   .rec .meta{color:var(--sub);font-size:12px}
+
+  /* ===== 폰 화면 맞춤 ===== */
+  html,body{height:100%}
+  body{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+  button,label,input,select{touch-action:manipulation}
+  svg{image-rendering:pixelated}
+
+  /* 주소창이 있는 폰에서도 화면 높이에 딱 맞게 + 노치/제스처 바 피하기 */
+  .phone{
+    width:100%;max-width:480px;
+    min-height:100vh;min-height:100dvh;
+    padding:
+      calc(12px + env(safe-area-inset-top))
+      clamp(14px, 5vw, 24px)
+      calc(20px + env(safe-area-inset-bottom));
+  }
+  .home-main{gap:clamp(8px, 3vw, 16px);min-height:0}
+
+  /* 체크리스트와 캐릭터는 화면 폭에 비례 */
+  .habits{width:clamp(118px, 40vw, 180px)}
+  .habit{font-size:clamp(12px, 3.6vw, 14px);word-break:keep-all;overflow-wrap:anywhere}
+  .bubble{max-width:100%;font-size:clamp(12px, 3.5vw, 14px);word-break:keep-all}
+  #homeChar svg{width:clamp(104px, 34vw, 170px);height:auto;display:block}
+  #advChar svg{width:clamp(120px, 42vw, 190px);height:auto;display:block}
+
+  .go{height:clamp(72px, 11vh, 92px)}
+  .go b{font-size:clamp(18px, 5.4vw, 22px)}
+
+  /* 입력칸 16px: 폰에서 누를 때 화면이 확대되지 않게 */
+  .input{font-size:16px}
+
+  .sheet{max-width:480px;max-height:92dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .adv-inner{max-width:480px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+  .timer{font-size:clamp(40px, 14vw, 64px);min-height:1.3em}
+  .dex-inner{max-width:480px;padding:calc(12px + env(safe-area-inset-top)) clamp(14px, 5vw, 24px) calc(40px + env(safe-area-inset-bottom))}
+
+  /* 도장판: 좁은 폰에서도 7칸이 한 줄에 */
+  .board{padding:14px clamp(6px, 2.5vw, 12px)}
+  .board-grid{gap:clamp(2px, 1vw, 6px)}
+  .slot svg,.slot .empty{width:clamp(24px, 8vw, 34px);height:clamp(24px, 8vw, 34px)}
+  .cal-day svg{width:clamp(16px, 5vw, 22px);height:auto}
+
+  /* 아주 좁은 폰 (갤럭시 폴드 접은 화면 등) */
+  @media (max-width:340px){
+    .btn{padding:0 10px;font-size:13px}
+    .icon-btn{width:40px;height:40px}
+    .habit{min-height:46px;padding:6px 8px;gap:6px}
+    .box{width:18px;height:18px}
+  }
+  /* 키가 작은 화면 (가로 모드, 작은 폰) */
+  @media (max-height:640px){
+    #homeChar svg{width:clamp(88px, 26vh, 130px)}
+    #advChar svg{width:clamp(96px, 28vh, 150px)}
+    .adv-inner{gap:10px}
+    .habit{min-height:44px}
+  }
+  /* 노트북 등 큰 화면: 폰 모양으로 가운데 */
+  @media (min-width:600px){
+    body{padding:24px 0}
+    .phone{min-height:calc(100vh - 48px);border-radius:28px;box-shadow:0 10px 40px #0000001a}
+  }
 </style>
 </head>
 <body>
@@ -333,7 +395,7 @@
     const r = (x,y,w,h,c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
     const F = '#5A4632';
     return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="등산복 입은 도토리 캐릭터">`
-      // 발밑 그림자
+      // 발밑 그림자: 그림 안에 넣어서 발에 딱 붙게
       + `<rect x="3" y="15" width="10" height="1" fill="#000" opacity=".12"/><rect x="4" y="15" width="8" height="1" fill="#000" opacity=".1"/>`
       + r(7,0,2,1,'#5A3B22') + r(5,1,6,1,'#7A5230') + r(3,2,10,1,'#7A5230') + r(2,3,12,1,'#7A5230')
       + r(4,2,1,1,'#9A6B42') + r(8,2,1,1,'#9A6B42') + r(6,3,1,1,'#9A6B42') + r(10,3,1,1,'#9A6B42')
@@ -344,7 +406,7 @@
       + `<g class="stand">` + r(1,5,1,10,'#8C6A4A') + r(5,13,2,2,F) + r(9,13,2,2,F) + `</g>`
       // 걷기 1: 왼발 앞으로, 오른발 들림
       + `<g class="f1">` + r(1,5,1,10,'#8C6A4A') + r(4,13,2,2,F) + r(10,13,2,1,F) + `</g>`
-      // 걷기 2: 왼발 들림, 오른발 앞으로
+      // 걷기 2: 왼발 들림, 오른발 앞으로 (지팡이는 고정)
       + `<g class="f2">` + r(1,5,1,10,'#8C6A4A') + r(5,13,2,1,F) + r(10,13,2,2,F) + `</g>`
       + `</svg>`;
   }
@@ -459,7 +521,7 @@
     clearInterval(tick); tick = setInterval(update, 1000);
   }
   function elapsedSec(){ return (Date.now() - S.adventure.start) / 1000; }
-  // 도착 상태는 바뀔 때 한 번만 그림
+  // 도착 상태는 바뀔 때 한 번만 그린다 (매초 다시 그리면 애니메이션이 반복됨)
   let arrived = null;
   function setArrived(on, a){
     arrived = on;
