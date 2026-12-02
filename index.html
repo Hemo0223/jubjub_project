@@ -459,7 +459,7 @@
     clearInterval(tick); tick = setInterval(update, 1000);
   }
   function elapsedSec(){ return (Date.now() - S.adventure.start) / 1000; }
-  // 도착 상태는 바뀔 때 한 번만 그린다 (매초 다시 그리면 애니메이션이 반복됨)
+  // 도착 상태는 바뀔 때 한 번만 그림
   let arrived = null;
   function setArrived(on, a){
     arrived = on;
