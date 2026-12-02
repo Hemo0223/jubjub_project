@@ -33,7 +33,7 @@
 ### 실행하기
 - **GitHub Pages**: 저장소 Settings → Pages에서 `main` 브랜치를 켜면 `아이디.github.io/저장소이름`으로 열려요. 폰 브라우저에서 "홈 화면에 추가"를 하면 앱처럼 쓸 수 있습니다.
 - **파일로 열기**: `index.html`을 내려받아 브라우저로 열어도 됩니다.
-- **웹 페이지로 열기**: `https://hemo0223.github.io/jubjub_project/` 링크로 들어가면 바로 실행할 수 있어요.
+- **웹 페이지로 열기**: https://hemo0223.github.io/jubjub_project/ 링크로 들어가면 바로 실행할 수 있어요.
 
 ### 습관 정하기
 1. 왼쪽 위 **습관 설정**을 눌러요.
